@@ -8,13 +8,15 @@ Modelos de restricciones para armar horarios y asignar salones de clase, con una
 | Autor | Jhojan Alexander Velasquez Erazo |
 | Director | Carlos Andrés Delgado Saavedra |
 | Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
-| Año | 2021 |
+| Año | 2022 |
 | Repositorios del trabajo | [C26-Asignacion-de-Salones](https://github.com/cardel-trabajos-de-grado/C26-Asignacion-de-Salones) (primeros modelos e interfaz web), [C26-BackEndAsignacionSalones](https://github.com/cardel-trabajos-de-grado/C26-BackEndAsignacionSalones) (servidor y modelos posteriores) |
 | Repositorio original | [JAlexanderVelasquez/Asignacion-de-Salones](https://github.com/JAlexanderVelasquez/Asignacion-de-Salones) |
 
 ## De qué trata
 
-Cada semestre hay que decidir a qué hora y en qué salón se dicta cada asignatura. La respuesta depende de la disponibilidad de los docentes, del tamaño de los grupos, de la capacidad de los salones y de los recursos que cada clase necesita. El trabajo lo plantea como un problema de restricciones y lo resuelve con MiniZinc.
+Cada semestre la sede programa entre 300 y 350 asignaturas. Según la encuesta del trabajo, asignarles horario y salón a mano tomaba entre tres y cuatro días. La dificultad mayor era la disponibilidad de los docentes.
+
+El objetivo fue desarrollar una herramienta computacional que hiciera la asignación de salones. El autor encuestó a tres coordinadores y al secretario académico para identificar los factores. Luego planteó el problema con restricciones en MiniZinc y lo dividió en dos modelos, uno de horarios y otro de salones, que desarrolló con pruebas previas (TDD).
 
 Aquí están los modelos iniciales, de agosto de 2020, y la interfaz. El cálculo completo, desde los archivos de entrada hasta la asignación, está en el servidor.
 
@@ -68,11 +70,26 @@ yarn install
 yarn start
 ```
 
+## Resultados
+
+Las cifras son del documento del trabajo, en su versión de junio de 2022 (capítulo 6). El encargado de la asignación usó la herramienta y respondió una encuesta, con calificaciones de 1 a 5:
+
+| Aspecto | Calificación |
+|---|---|
+| Manejo sencillo | 4 |
+| Uso sin más información que la de la aplicación | 4 |
+| Tiempo de espera | 4 |
+| Utilidad de la asignación obtenida | 4 |
+| Disminución del tiempo de trabajo | 4 |
+| Facilita la asignación de horarios y salones | 3 |
+
+Respondió que volvería a usarla y señaló problemas de legibilidad con los colores de la pantalla. Las cifras vienen de una sola persona. En una evaluación heurística aparte, los ocho criterios graficados obtuvieron 5 de 5; el documento no dice cuántos evaluadores participaron. La comparación de solucionadores está en el README del servidor.
+
 ## Limitaciones
 
 - En la rama principal la interfaz no llama al servidor, y la página de ayuda solo tiene el título.
 - En `develop` la dirección del servidor está escrita en `CargarArchivos.jsx`. La página envía los archivos, pero no muestra la respuesta; el resultado llega por correo.
-- El repositorio no trae pruebas ni resultados medidos de los modelos.
+- El repositorio no trae las pruebas de los modelos que describe el documento.
 
 ## Licencia
 
